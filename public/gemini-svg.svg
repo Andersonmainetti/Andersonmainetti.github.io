@@ -1,0 +1,14 @@
+<svg width="260" height="66" viewBox="0 0 220 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#6E757C" stroke-width="0.75">
+    <line x1="137.2" y1="4" x2="137.2" y2="39" />
+    <line x1="130" y1="21.5" x2="161" y2="21.5" />
+    <line x1="133.5" y1="34.5" x2="159" y2="6" />
+    <path d="M154.5 6.5 L159.5 11.5 M159.5 6.5 L154.5 11.5" />
+    <path d="M131.5 32.5 L135.5 36.5 M135.5 32.5 L131.5 36.5" />
+    <path d="M137.2 14.5 A7 7 0 0 1 143 18" fill="none" />
+  </g>
+  <text x="110" y="33" text-anchor="middle" font-family="&#39;Space Grotesk&#39;, sans-serif" font-weight="700" font-size="33" letter-spacing="1.2" stroke-width="1.35" stroke-linejoin="miter" fill="none">
+    <tspan stroke="#2B2E33">EURIS</tspan><tspan stroke="#F2B705">K</tspan><tspan stroke="#2B2E33">O</tspan>
+  </text>
+  <text x="110" y="50" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;, monospace" font-weight="700" font-size="10.8" letter-spacing="6.2" fill="#2B2E33">PROJETOS</text>
+</svg>

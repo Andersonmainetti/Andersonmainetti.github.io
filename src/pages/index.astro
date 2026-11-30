@@ -1,0 +1,1574 @@
+---
+import '../styles/global.css';
+
+const pageTitle = "Eurisko Projetos | Engenharia Executiva, Coordenação BIM e Viabilização";
+const pageDescription = "Estúdio de engenharia executiva, coordenação BIM e viabilização construtiva. Braço técnico e coautoria para escritórios de arquitetura e núcleo completo de engenharia para proprietários e empresas.";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "name": "Eurisko Projetos",
+      "url": "https://euriskoprojetos.com.br",
+      "image": "https://euriskoprojetos.com.br/images/og-eurisko.jpg",
+      "telephone": "+55-11-99360-4426",
+      "description": pageDescription,
+      "areaServed": "Brasil",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Santo André",
+        "addressRegion": "SP",
+        "addressCountry": "BR"
+      },
+      "knowsAbout": [
+        "Engenharia Executiva",
+        "Coordenação BIM",
+        "Compatibilização de Projetos",
+        "Detalhamento de Marcenaria",
+        "Legalização de Imóveis e PPCI"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Preciso enviar meus arquivos em Revit (.rvt)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Recebemos sua base no formato que você já utiliza — croqui, PDF cotado, SketchUp (.skp) ou AutoCAD (.dwg). Desenvolvemos toda a engenharia e compatibilização internamente em BIM e devolvemos os arquivos em PDF plotável + DWG/RVT no padrão gráfico do seu escritório."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vocês entram em contato direto com o meu cliente no B2B?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nunca. Na frente B2B atuamos estritamente como braço técnico e coautor do seu escritório, com termo de confidencialidade (NDA) assinado. Toda a interface comercial e a autoria criativa permanecem 100% com você."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vocês apenas assinam projetos prontos de terceiros?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Toda documentação técnica e responsabilidade profissional da Eurisko Projetos está vinculada exclusivamente aos projetos desenvolvidos, compatibilizados ou coordenados tecnicamente pela nossa equipe."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Já tenho o projeto legal de um arquiteto. Posso contratar só os executivos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Recebemos o estudo ou projeto aprovado do seu arquiteto e desenvolvemos os projetos executivos, complementares e a compatibilização BIM para você tocar a obra com segurança."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vocês fazem imagens 3D e renderizações?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não comercializamos renderização avulsa como produto isolado. Quando o cliente contrata um escopo completo ou de coautoria, geramos vistas 3D e renders técnicos vinculados diretamente ao modelo BIM para validar volumetria, iluminação e marcenaria."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como funcionam as revisões e o suporte durante a obra?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Todas as propostas incluem duas rodadas completas de ajustes dentro do escopo acordado, além de 7 dias úteis de suporte técnico remoto pós-entrega para esclarecer dúvidas de marceneiros, empreiteiros ou instaladores."
+          }
+        }
+      ]
+    }
+  ]
+};
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tema claro (Papel Algodão) como padrão absoluto; escuro apenas se escolhido pelo visitante -->
+  <script is:inline>
+    (function () {
+      try {
+        var saved = localStorage.getItem('eurisko-theme');
+        var theme = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Segurança: Restrição de Origens (CSP) e Privacidade de Referência -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:;"
+  />
+
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDescription} />
+  <link rel="canonical" href="https://euriskoprojetos.com.br/" />
+
+  <!-- Open Graph & Cartão Social (WhatsApp / LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Eurisko Projetos" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDescription} />
+  <meta property="og:url" content="https://euriskoprojetos.com.br/" />
+  <meta property="og:image" content="https://euriskoprojetos.com.br/images/og-eurisko.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={pageDescription} />
+  <meta name="twitter:image" content="https://euriskoprojetos.com.br/images/og-eurisko.jpg" />
+
+  <!-- Favicons -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Tipografia Oficial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Dados Estruturados SEO / Machine Experience (MX) -->
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="brand-lockup" aria-label="Eurisko Projetos - Página Inicial">
+        <svg width="214" height="52" viewBox="0 0 220 56" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Eurisko Projetos">
+          <g class="logo-construction" stroke="#6E757C" stroke-width="0.75">
+            <line x1="137.2" y1="4" x2="137.2" y2="39" />
+            <line x1="130" y1="21.5" x2="161" y2="21.5" />
+            <line x1="133.5" y1="34.5" x2="159" y2="6" />
+            <path d="M154.5 6.5 L159.5 11.5 M159.5 6.5 L154.5 11.5" />
+            <path d="M131.5 32.5 L135.5 36.5 M135.5 32.5 L131.5 36.5" />
+            <path d="M137.2 14.5 A7 7 0 0 1 143 18" fill="none" />
+          </g>
+          <text x="110" y="33" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="33" letter-spacing="1.2" stroke-width="1.35" stroke-linejoin="miter" fill="none">
+            <tspan class="logo-stroke" stroke="#232528">EURIS</tspan><tspan stroke="#F2B705">K</tspan><tspan class="logo-stroke" stroke="#232528">O</tspan>
+          </text>
+          <text class="logo-sub" x="110" y="50" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="10.8" letter-spacing="6.2" fill="#232528">PROJETOS</text>
+        </svg>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#atuacao">Frentes</a></li>
+          <li><a href="#cases">Cases</a></li>
+          <li><a href="#fluxo">Fluxo</a></li>
+          <li><a href="#compatibilizacao">Antes &amp; Depois</a></li>
+          <li><a href="#sobre">Responsável</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggleBtn"
+          aria-pressed="false"
+          aria-label="Alternar entre modo claro e modo escuro"
+          title="Alternar modo claro / escuro"
+        >
+          <span class="theme-icon-slot is-active" id="themeSlotLight" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4" />
+              <line x1="12" y1="2" x2="12" y2="5" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+              <line x1="4.22" y1="4.22" x2="6.34" y2="6.34" />
+              <line x1="17.66" y1="17.66" x2="19.78" y2="19.78" />
+              <line x1="2" y1="12" x2="5" y2="12" />
+              <line x1="19" y1="12" x2="22" y2="12" />
+              <line x1="4.22" y1="19.78" x2="6.34" y2="17.66" />
+              <line x1="17.66" y1="6.34" x2="19.78" y2="4.22" />
+            </svg>
+          </span>
+          <span class="theme-icon-slot" id="themeSlotDark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </span>
+        </button>
+        <a href="#escopo" class="btn btn-primary">Solicitar Escopo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- DOBRA PRINCIPAL (HERO EDITORIAL + MOSTRUÁRIO DE ENTREGÁVEIS) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-label">Engenharia Executiva · Coordenação BIM · Coautoria</span>
+          <h1>Precisão milimétrica para tirar projetos do papel sem surpresas na obra.</h1>
+          <p>
+            Apoiamos escritórios de arquitetura com produção executiva, compatibilização BIM e coautoria técnica — e atendemos proprietários que já possuem projeto arquitetônico e precisam de engenharia completa para construir com segurança.
+          </p>
+
+          <div class="format-strip" aria-label="Compatibilidade de formatos de entrada e saída">
+            <span class="format-tag">Base: Croqui</span>
+            <span class="format-tag">PDF</span>
+            <span class="format-tag">.SKP</span>
+            <span class="format-tag">.DWG</span>
+            <span class="format-tag">.RVT</span>
+            <span class="format-tag highlight">Entrega: PDF Plotável + Padrão do Escritório + .IFC</span>
+          </div>
+
+          <div class="hero-ctas">
+            <a href="#escopo" class="btn btn-primary">Montar Escopo Técnico →</a>
+            <a href="#cases" class="btn btn-secondary">Ver Cases Técnicos</a>
+          </div>
+
+          <div class="hero-specs">
+            <div class="spec-cell authority-highlight">
+              <strong>CREA-SP Ativo</strong>
+              <span>Engenharia Civil &amp; Coordenação BIM</span>
+            </div>
+            <div class="spec-cell">
+              <strong>Santo André · SP</strong>
+              <span>Grande ABC e atendimento Brasil</span>
+            </div>
+            <div class="spec-cell">
+              <strong>Escopo Fechado</strong>
+              <span>Prazo e entregáveis definidos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOSTRUÁRIO DE ENTREGÁVEIS COM NOTAS PRÁTICAS DE OBRA -->
+        <div class="deliverable-showcase" role="region" aria-label="Mostruário de Entregáveis e Notas de Obra">
+          <div class="showcase-header">
+            <div class="showcase-title">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Mostruário de Entregáveis</span>
+            </div>
+            <div class="showcase-flow-badges">
+              <span class="flow-pill" id="showcaseInputBadge">Base: SketchUp / DWG</span>
+              <span class="flow-pill accent" id="showcaseOutputBadge">Entrega: BIM + PDF Plotável</span>
+            </div>
+          </div>
+
+          <div class="view-switcher">
+            <div class="view-tabs" role="group" aria-label="Selecionar tipo de entrega técnica">
+              <button
+                type="button"
+                class="view-btn active"
+                data-view="bim"
+                data-input="Base: SketchUp / DWG"
+                data-output="Entrega: BIM + PDF Plotável"
+                data-summary="3 interferências evitadas"
+                aria-pressed="true"
+              >
+                Compatibilização 3D
+              </button>
+              <button
+                type="button"
+                class="view-btn"
+                data-view="millwork"
+                data-input="Base: 3D de Interiores"
+                data-output="Entrega: Caderno Esc. 1:5 + DWG"
+                data-summary="3 detalhes críticos de marcenaria"
+                aria-pressed="false"
+              >
+                Marcenaria Executiva
+              </button>
+              <button
+                type="button"
+                class="view-btn"
+                data-view="plan"
+                data-input="Base: Projeto Legal"
+                data-output="Entrega: Executivo + Quantitativos"
+                data-summary="30 pontos de obra já locados"
+                aria-pressed="false"
+              >
+                Planta Coordenada
+              </button>
+            </div>
+
+            <button type="button" class="pin-toggle-btn" id="togglePinsBtn" aria-pressed="true">Ocultar Notas</button>
+          </div>
+
+          <div class="viewport-stage" id="viewportStage">
+            <!-- Entrega 1: Compatibilização 3D -->
+            <div class="viewport-sheet" id="sheet-bim">
+              <img
+                src="/images/case-01-bim.jpg"
+                width="1440"
+                height="810"
+                alt="Corte isométrico 3D BIM federado com compatibilização entre estrutura, elétrica e rede de combate a incêndio"
+              />
+              <span class="sheet-scale-tag">CORTE ISOMÉTRICO · COMPATIBILIZAÇÃO</span>
+
+              <button
+                type="button"
+                class="hotspot-pin active"
+                style="top: 56%; left: 48%;"
+                data-note="Passagem em viga prevista antes da concretagem: zero quebra estrutural na obra."
+                aria-label="Nota 01: Passagem em viga prevista antes da concretagem"
+              >
+                01
+              </button>
+              <button
+                type="button"
+                class="hotspot-pin"
+                style="top: 24%; left: 45%;"
+                data-note="Caminhamento dos leitos elétricos definido sem rebaixar o pé-direito do ambiente."
+                aria-label="Nota 02: Caminhamento dos leitos elétricos"
+              >
+                02
+              </button>
+              <button
+                type="button"
+                class="hotspot-pin"
+                style="top: 38%; left: 57%;"
+                data-note="Tubulações de incêndio e hidráulica alinhadas sem cruzar vigas ou dutos."
+                aria-label="Nota 03: Tubulações alinhadas"
+              >
+                03
+              </button>
+            </div>
+
+            <!-- Entrega 2: Marcenaria Executiva -->
+            <div class="viewport-sheet" id="sheet-millwork" style="display:none;">
+              <img
+                src="/images/case-02-marcenaria.jpg"
+                width="1440"
+                height="810"
+                alt="Prancha executiva 2D de marcenaria com cortes ortogonais, vistas explodidas e pontos de iluminação LED"
+              />
+              <span class="sheet-scale-tag">MARCENARIA EXECUTIVA · ESC. 1:5</span>
+
+              <button
+                type="button"
+                class="hotspot-pin"
+                style="top: 32%; left: 22%;"
+                data-note="Canal usinado e alojamento de perfil LED já cotados para o marceneiro executar."
+                aria-label="Nota 01: Canal usinado para perfil LED"
+              >
+                01
+              </button>
+              <button
+                type="button"
+                class="hotspot-pin"
+                style="top: 76%; left: 15%;"
+                data-note="Recuo técnico de 25 mm previsto para esconder drivers e fiação sem aparente."
+                aria-label="Nota 02: Recuo técnico para drivers e fiação"
+              >
+                02
+              </button>
+              <button
+                type="button"
+                class="hotspot-pin"
+                style="top: 34%; left: 89%;"
+                data-note="Folgas de portas, ferragens e tamponamentos detalhados para montagem limpa."
+                aria-label="Nota 03: Folgas de portas e ferragens"
+              >
+                03
+              </button>
+            </div>
+
+            <!-- Entrega 3: Planta Coordenada -->
+            <div class="viewport-sheet" id="sheet-plan" style="display:none;">
+              <img
+                src="/images/case-03-executivo.jpg"
+                width="1440"
+                height="810"
+                alt="Planta executiva coordenada com eixos estruturais, circuitos e tabela de penetrações"
+              />
+              <span class="sheet-scale-tag">PLANTA EXECUTIVA · EIXOS E COTAS</span>
+
+              <button
+                type="button"
+                class="hotspot-pin"
+                style="top: 30%; left: 66%;"
+                data-note="Furações em laje locadas por eixo para execução rápida e sem retrabalho."
+                aria-label="Nota 01: Furações em laje locadas por eixo"
+              >
+                01
+              </button>
+              <button
+                type="button"
+                class="hotspot-pin"
+                style="top: 66%; left: 21%;"
+                data-note="Prumadas hidráulicas e elétricas compatibilizadas com paredes e bancadas."
+                aria-label="Nota 02: Prumadas compatibilizadas"
+              >
+                02
+              </button>
+              <button
+                type="button"
+                class="hotspot-pin"
+                style="top: 36%; left: 89%;"
+                data-note="Tabela automática de pontos e quantitativos para compra exata de materiais."
+                aria-label="Nota 03: Tabela automática de pontos"
+              >
+                03
+              </button>
+            </div>
+          </div>
+
+          <div class="site-note-bar">
+            <div class="site-note-main">
+              <span class="site-note-tag">NA OBRA</span>
+              <span id="siteNoteText">Passagem em viga prevista antes da concretagem: zero quebra estrutural na obra.</span>
+            </div>
+            <span class="site-note-summary" id="siteNoteSummary">3 interferências evitadas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // FRENTES DE ATUAÇÃO (FUNDO EM CONCRETO QUENTE / TRAVERTINO) -->
+    <section id="atuacao" class="section-travertine reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow-label">01 · Frentes de Atuação</span>
+            <h2>Parcerias sob medida para escritórios e para quem vai construir.</h2>
+          </div>
+          <p>Alterne entre o modelo de terceirização e coautoria para profissionais (B2B) e os serviços completos de engenharia para clientes finais (B2C).</p>
+        </div>
+
+        <div class="segment-tabs" role="tablist" aria-label="Selecionar público de atendimento">
+          <button type="button" class="segment-tab active" id="tab-b2b" data-segment="b2b" role="tab" aria-selected="true" aria-controls="panel-b2b">
+            Para Escritórios &amp; Construtoras (B2B)
+          </button>
+          <button type="button" class="segment-tab" id="tab-b2c" data-segment="b2c" role="tab" aria-selected="false" aria-controls="panel-b2c">
+            Para Proprietários &amp; Empresas (B2C)
+          </button>
+        </div>
+
+        <!-- BENTO GRID B2B -->
+        <div id="panel-b2b" class="bento-grid" role="tabpanel" aria-labelledby="tab-b2b">
+          <article class="bento-card featured span-7">
+            <div>
+              <div class="card-code">
+                <span>Frente B2B · 01</span>
+                <span class="card-badge">ENGENHARIA INTEGRADA</span>
+              </div>
+              <div class="bento-diagram" aria-hidden="true">
+                <svg viewBox="0 0 420 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g class="svg-muted-stroke" stroke="#66686D" stroke-width="0.8" stroke-dasharray="3 3">
+                    <line x1="16" y1="22" x2="404" y2="22"/>
+                    <line x1="16" y1="74" x2="404" y2="74"/>
+                  </g>
+                  <rect class="svg-ink-fill" x="34" y="22" width="352" height="14" fill="#232528"/>
+                  <polyline points="48,52 195,52 195,29 245,29 245,52 372,52" stroke="#0077B6" stroke-width="2.4"/>
+                  <circle class="svg-ink-stroke" cx="220" cy="29" r="9" fill="#F2B705" fill-opacity="0.4" stroke="#232528" stroke-width="1.3"/>
+                  <circle class="svg-ink-stroke" cx="220" cy="29" r="3" fill="#F2B705" stroke="#232528"/>
+                  <text class="svg-ink-fill" x="236" y="47" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#232528">PASSAGEM EM VIGA COTADA (Ø100mm)</text>
+                </svg>
+              </div>
+              <h3>Projetos Complementares e Compatibilização BIM</h3>
+              <p>Federamos arquitetura, estrutura, elétrica, hidrossanitário e climatização em Revit antes da obra começar — eliminando furos improvisados em vigas, rebaixos indesejados e retrabalhos.</p>
+            </div>
+            <div>
+              <ul class="deliverable-list">
+                <li>Recebimento flexível: Croqui, PDF, SketchUp (.skp), DWG ou Revit (.rvt)</li>
+                <li>Relatório de compatibilização + Pranchas de furação em estrutura</li>
+                <li>Link web 3D (.ifc) para reunião com seu cliente sem instalar Revit</li>
+              </ul>
+              <a href="#escopo" class="card-action-link" data-preset-profile="B2B" data-preset-items="bim,estrutural,instalacoes">Configurar este escopo →</a>
+            </div>
+          </article>
+
+          <article class="bento-card span-5">
+            <div>
+              <div class="card-code">
+                <span>Frente B2B · 02</span>
+                <span class="card-badge">DETALHAMENTO</span>
+              </div>
+              <div class="bento-diagram" aria-hidden="true">
+                <svg viewBox="0 0 300 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect class="svg-surface-fill svg-ink-stroke" x="28" y="14" width="110" height="68" fill="#FFFFFF" stroke="#232528" stroke-width="1.4"/>
+                  <line class="svg-ink-stroke" x1="64" y1="14" x2="64" y2="82" stroke="#232528" stroke-width="1"/>
+                  <line class="svg-ink-stroke" x1="102" y1="14" x2="102" y2="82" stroke="#232528" stroke-width="1"/>
+                  <rect class="svg-surface-fill svg-ink-stroke" x="166" y="18" width="106" height="12" fill="#FFFFFF" stroke="#232528" stroke-width="1.4"/>
+                  <rect class="svg-surface-fill svg-ink-stroke" x="166" y="30" width="14" height="50" fill="#FFFFFF" stroke="#232528" stroke-width="1.4"/>
+                  <rect class="svg-ink-stroke" x="242" y="30" width="14" height="6" fill="#F2B705" stroke="#232528" stroke-width="1"/>
+                  <text class="svg-ink-fill" x="186" y="54" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="#232528">MDF 18mm + LED 24V</text>
+                  <text class="svg-muted-fill" x="186" y="68" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#66686D">ESC. 1:5 · COTADO</text>
+                </svg>
+              </div>
+              <h3>Executivo &amp; Marcenaria ("Passar a Limpo")</h3>
+              <p>Transformamos seu estudo preliminar ou 3D de interiores em pranchas executivas prontas para obra e marcenaria, seguindo rigorosamente os layers e o carimbo do seu escritório.</p>
+            </div>
+            <div>
+              <ul class="deliverable-list">
+                <li>Plantas executivas, paginações, forro e luminotécnico</li>
+                <li>Caderno de marcenaria com cortes 1:5 e pontos elétricos/LED</li>
+                <li>Entrega em PDF plotável + DWG/RVT no seu template</li>
+              </ul>
+              <a href="#escopo" class="card-action-link" data-preset-profile="B2B" data-preset-items="marcenaria">Configurar este escopo →</a>
+            </div>
+          </article>
+
+          <article class="bento-card span-6">
+            <div>
+              <div class="card-code">
+                <span>Frente B2B · 03</span>
+              </div>
+              <h3>Coautoria &amp; Apoio Construtivo</h3>
+              <p>Dividimos o peso das decisões construtivas e normativas desde o estudo preliminar — aliviando a carga operacional e intelectual do titular sem disputar a autoria criativa ou o cliente.</p>
+            </div>
+            <div>
+              <ul class="deliverable-list">
+                <li>Apoio técnico nas definições estruturais e de infraestrutura</li>
+                <li>Assessoria construtiva integrada ao desenvolvimento do projeto</li>
+                <li>Sigilo contratual (NDA) e proteção integral do cliente</li>
+              </ul>
+              <a href="#escopo" class="card-action-link" data-preset-profile="B2B" data-preset-items="arquitetura,bim">Configurar este escopo →</a>
+            </div>
+          </article>
+
+          <article class="bento-card span-6">
+            <div>
+              <div class="card-code">
+                <span>Frente B2B · 04</span>
+              </div>
+              <h3>Comece por Uma Prancha ou Reserve Capacidade</h3>
+              <p>Valide nossa precisão em um detalhamento pontual com escopo e valor fechados. Para escritórios com fluxo contínuo, oferecemos banco mensal de horas com prioridade de agenda.</p>
+            </div>
+            <div>
+              <ul class="deliverable-list">
+                <li>Teste pontual sem contrato de fidelidade</li>
+                <li>2 rodadas de revisão + 7 dias úteis de suporte pós-entrega</li>
+                <li>Banco de capacidade reservada opcional sob consulta</li>
+              </ul>
+              <a href="#escopo" class="card-action-link" data-preset-profile="B2B" data-preset-items="bim">Solicitar teste pontual →</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- BENTO GRID B2C -->
+        <div id="panel-b2c" class="bento-grid" role="tabpanel" aria-labelledby="tab-b2c" style="display:none;">
+          <article class="bento-card featured span-7">
+            <div>
+              <div class="card-code">
+                <span>Frente B2C · 01</span>
+                <span class="card-badge">MAIS PROCURADO</span>
+              </div>
+              <div class="bento-diagram" aria-hidden="true">
+                <svg viewBox="0 0 420 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect class="svg-surface-fill svg-muted-stroke" x="26" y="20" width="96" height="56" fill="#FFFFFF" stroke="#66686D" stroke-dasharray="4 3"/>
+                  <text class="svg-muted-fill" x="40" y="45" font-family="'JetBrains Mono', monospace" font-size="8" fill="#66686D">PROJETO LEGAL</text>
+                  <text class="svg-muted-fill" x="40" y="58" font-family="'JetBrains Mono', monospace" font-size="8" fill="#66686D">DO ARQUITETO</text>
+                  <line class="svg-ink-stroke" x1="132" y1="48" x2="174" y2="48" stroke="#232528" stroke-width="1.5"/>
+                  <polygon class="svg-ink-fill" points="174,44 182,48 174,52" fill="#232528"/>
+                  <rect class="svg-surface-fill svg-ink-stroke" x="192" y="16" width="202" height="64" fill="#FFFFFF" stroke="#232528" stroke-width="1.5"/>
+                  <rect x="192" y="16" width="202" height="14" fill="#232528"/>
+                  <text x="200" y="26" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="700" fill="#F2B705">PACOTE EXECUTIVO + QUANTITATIVOS</text>
+                  <text class="svg-ink-fill" x="202" y="47" font-family="'JetBrains Mono', monospace" font-size="8" fill="#232528">+ Estrutural + Elétrica + Hidráulica</text>
+                  <text class="svg-ink-fill" x="202" y="63" font-family="'JetBrains Mono', monospace" font-size="8" fill="#232528">+ Modelo BIM Compatibilizado</text>
+                </svg>
+              </div>
+              <h3>Executivos &amp; Complementares a partir do Projeto Arquitetônico</h3>
+              <p>Já possui o estudo ou projeto legal de um arquiteto? Desenvolvemos toda a engenharia executiva (estrutura, elétrica, hidrossanitário e compatibilização BIM) para você cotar e construir com precisão.</p>
+            </div>
+            <div>
+              <ul class="deliverable-list">
+                <li>Compatibilização total com a arquitetura contratada</li>
+                <li>Listas quantitativas reais para compra de materiais sem desperdício</li>
+                <li>Pranchas executivas claras para empreiteiros e instaladores</li>
+              </ul>
+              <a href="#escopo" class="card-action-link" data-preset-profile="B2C" data-preset-items="bim,estrutural,instalacoes">Configurar este escopo →</a>
+            </div>
+          </article>
+
+          <article class="bento-card span-5">
+            <div>
+              <div class="card-code">
+                <span>Frente B2C · 02</span>
+              </div>
+              <div class="bento-diagram" aria-hidden="true">
+                <svg viewBox="0 0 300 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect class="svg-surface-fill svg-ink-stroke" x="24" y="18" width="252" height="60" fill="#FFFFFF" stroke="#232528" stroke-width="1.3"/>
+                  <rect class="svg-ink-stroke" x="36" y="30" width="12" height="12" fill="#F2B705" stroke="#232528"/>
+                  <text class="svg-ink-fill" x="56" y="39" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#232528">ALVARÁ / PREFEITURA / HABITE-SE</text>
+                  <rect class="svg-ink-fill" x="36" y="52" width="12" height="12" fill="#232528"/>
+                  <text class="svg-ink-fill" x="56" y="61" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#232528">BOMBEIROS (PPCI) &amp; NBR 16.280</text>
+                </svg>
+              </div>
+              <h3>Prefeitura, Bombeiros (PPCI / AVCB) &amp; Reformas</h3>
+              <p>Regularização completa para residências, comércios e reformas em condomínio, garantindo segurança normativa e aprovação junto aos órgãos públicos.</p>
+            </div>
+            <div>
+              <ul class="deliverable-list">
+                <li>Aprovação de projeto legal, alvará e Habite-se</li>
+                <li>Projeto Técnico PPCI / AVCB / CLCB (Bombeiros)</li>
+                <li>Plano de Reforma NBR 16.280 e vistoria cautelar</li>
+              </ul>
+              <a href="#escopo" class="card-action-link" data-preset-profile="B2C" data-preset-items="prefeitura,bombeiros">Configurar este escopo →</a>
+            </div>
+          </article>
+
+          <article class="bento-card span-12">
+            <div>
+              <div class="card-code">
+                <span>Frente B2C · 03</span>
+                <span class="card-badge">GESTÃO INTEGRADA</span>
+              </div>
+              <h3>Coordenação Técnica Completa de Ponta a Ponta</h3>
+              <p>Quando sua demanda exige concepção arquitetônica ou especialidades complementares, a Eurisko coordena todo o processo: acionamos nossos parceiros especialistas internamente, federamos todas as disciplinas em BIM (incluindo vistas 3D integradas ao modelo quando necessário) e entregamos um pacote único e compatibilizado para sua obra.</p>
+            </div>
+            <div>
+              <ul class="deliverable-list">
+                <li>Coordenação centralizada de todas as especialidades do início à entrega</li>
+                <li>Todas as disciplinas de parceiros auditadas e compatibilizadas pela Eurisko</li>
+                <li>Documentação técnica padronizada em PDF plotável e modelo digital</li>
+              </ul>
+              <a href="#escopo" class="card-action-link" data-preset-profile="B2C" data-preset-items="arquitetura,bim,estrutural,instalacoes">Solicitar projeto completo →</a>
+            </div>
+          </article>
+        </div>
+
+        <div id="b2b-note" class="b2b-guarantee">
+          <div>
+            <strong>Princípio Inegociável B2B:</strong> A criação, o relacionamento comercial e a assinatura arquitetônica pertencem ao seu escritório. Atuamos sob termo de confidencialidade (NDA) como sua extensão técnica.
+          </div>
+          <span class="eyebrow-label">White-Label ou Coautoria</span>
+        </div>
+
+        <div id="b2c-note" class="b2b-guarantee" style="display:none;">
+          <div>
+            <strong>Compromisso B2C Eurisko:</strong> Você não precisa gerenciar vários projetistas isolados. Centralizamos a compatibilização de todas as especialidades para você cotar e construir com segurança.
+          </div>
+          <span class="eyebrow-label">Coordenação Centralizada</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // PORTFÓLIO & CASES TÉCNICOS (PAPEL ALGODÃO) -->
+    <section id="cases" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow-label">02 · Portfólio Técnico</span>
+            <h2>Entregas estruturadas por precisão, prazo e disciplina.</h2>
+          </div>
+          <p>Exemplos do padrão gráfico e técnico entregue aos escritórios parceiros e clientes diretos da Eurisko Projetos.</p>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-card">
+            <div class="case-media">
+              <span class="case-tag">CASE 01 · BIM FEDERADO</span>
+              <img
+                src="/images/case-01-bim.jpg"
+                width="1440"
+                height="810"
+                alt="Corte isométrico 3D BIM federado com compatibilização de instalações e estrutura"
+                loading="lazy"
+              />
+            </div>
+            <div class="case-body">
+              <h3>Compatibilização Residencial Alto Padrão</h3>
+              <div class="case-metrics">
+                <div class="case-metric">
+                  <strong>380 m²</strong>
+                  <span>Área</span>
+                </div>
+                <div class="case-metric">
+                  <strong>4 Discip.</strong>
+                  <span>Federadas</span>
+                </div>
+                <div class="case-metric">
+                  <strong>9 dias</strong>
+                  <span>Entrega</span>
+                </div>
+              </div>
+              <div class="case-detail">
+                <strong>Demanda do Escritório</strong>
+                Base recebida em SketchUp e DWG com necessidade de compatibilizar vigas metálicas, hidráulica e ar-condicionado antes da concretagem.
+              </div>
+              <div class="case-detail">
+                <strong>Solução Entregue</strong>
+                Modelo federado em Revit (.rvt / .ifc), mapa de furação em vigas e eliminação de 19 interferências críticas antes da obra.
+              </div>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-media">
+              <span class="case-tag">CASE 02 · MARCENARIA</span>
+              <img
+                src="/images/case-02-marcenaria.jpg"
+                width="1440"
+                height="810"
+                alt="Prancha executiva 2D de marcenaria com cortes, vistas explodidas e pontos elétricos"
+                loading="lazy"
+              />
+            </div>
+            <div class="case-body">
+              <h3>Caderno Executivo de Interiores &amp; Mobiliário</h3>
+              <div class="case-metrics">
+                <div class="case-metric">
+                  <strong>145 m²</strong>
+                  <span>Área</span>
+                </div>
+                <div class="case-metric">
+                  <strong>16 Pranchas</strong>
+                  <span>Esc. 1:5 / 1:10</span>
+                </div>
+                <div class="case-metric">
+                  <strong>7 dias</strong>
+                  <span>Entrega</span>
+                </div>
+              </div>
+              <div class="case-detail">
+                <strong>Demanda do Escritório</strong>
+                Detalhar 11 ambientes sob medida a partir do 3D conceitual, seguindo rigorosamente o template e os layers do escritório parceiro.
+              </div>
+              <div class="case-detail">
+                <strong>Solução Entregue</strong>
+                Pranchas em PDF plotável e DWG com cortes de tamponamento, recuos técnicos para fita LED/drivers e compatibilização de tomadas.
+              </div>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-media">
+              <span class="case-tag">CASE 03 · B2C INTEGRADO</span>
+              <img
+                src="/images/case-03-executivo.jpg"
+                width="1440"
+                height="810"
+                alt="Planta executiva coordenada de engenharia complementar com eixos e tabelas quantitativas"
+                loading="lazy"
+              />
+            </div>
+            <div class="case-body">
+              <h3>Executivos &amp; Complementares Clínica Comercial</h3>
+              <div class="case-metrics">
+                <div class="case-metric">
+                  <strong>220 m²</strong>
+                  <span>Área</span>
+                </div>
+                <div class="case-metric">
+                  <strong>14 Pranchas</strong>
+                  <span>Executivo</span>
+                </div>
+                <div class="case-metric">
+                  <strong>12 dias</strong>
+                  <span>Entrega</span>
+                </div>
+              </div>
+              <div class="case-detail">
+                <strong>Demanda do Proprietário</strong>
+                Cliente chegou com o projeto arquitetônico aprovado e precisava de estrutura, elétrica, hidrossanitário e PPCI coordenados para cotar a obra.
+              </div>
+              <div class="case-detail">
+                <strong>Solução Entregue</strong>
+                Coordenação completa das especialidades, pranchas executivas compatibilizadas e listas quantitativas para compra direta sem desperdício.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // DIAGNÓSTICO B2B (FAIXA DE CONTRASTE ARQUITETÔNICO EM GRAFITE) -->
+    <section id="diagnostico" class="section-contrast reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow-label">03 · Capacidade de Produção B2B</span>
+            <h2>Por que escalar com parceria técnica em vez de inchar a equipe.</h2>
+          </div>
+          <p>Compare os três caminhos mais comuns quando o volume de projetos aperta no escritório.</p>
+        </div>
+
+        <div class="diagnostic-grid">
+          <article class="diag-card">
+            <span class="card-code">Opção 01 · Equipe Fixa</span>
+            <h3>Contratar Estagiário / Júnior</h3>
+            <ul class="diag-list">
+              <li><span class="diag-icon-no" aria-hidden="true">×</span> Custo fixo mensal mesmo nos meses de baixa demanda</li>
+              <li><span class="diag-icon-no" aria-hidden="true">×</span> 3 a 6 meses de treinamento até produzir com segurança</li>
+              <li><span class="diag-icon-no" aria-hidden="true">×</span> Consome horas do titular revisando cotas e layers</li>
+              <li><span class="diag-icon-no" aria-hidden="true">×</span> Alta rotatividade e sobrecarga na gestão diária</li>
+            </ul>
+          </article>
+
+          <article class="diag-card">
+            <span class="card-code">Opção 02 · Avulso Informal</span>
+            <h3>Freelancer de Marketplace</h3>
+            <ul class="diag-list">
+              <li><span class="diag-icon-no" aria-hidden="true">×</span> Desenha sem seguir o padrão de prancha do escritório</li>
+              <li><span class="diag-icon-no" aria-hidden="true">×</span> Foco apenas em 2D isolado, sem visão de obra ou BIM</li>
+              <li><span class="diag-icon-no" aria-hidden="true">×</span> Prazos instáveis e falta de acordo formal de sigilo</li>
+              <li><span class="diag-icon-no" aria-hidden="true">×</span> Some após a entrega quando surge dúvida na execução</li>
+            </ul>
+          </article>
+
+          <article class="diag-card eurisko-highlight">
+            <span class="card-code">Opção 03 · Braço de Engenharia</span>
+            <h3>Parceria Eurisko Projetos</h3>
+            <ul class="diag-list">
+              <li><span class="diag-icon-ok" aria-hidden="true">✓</span> Escopo, prazo e valor fechados antes de iniciar</li>
+              <li><span class="diag-icon-ok" aria-hidden="true">✓</span> Entrada em Croqui, PDF, SketchUp, DWG ou Revit</li>
+              <li><span class="diag-icon-ok" aria-hidden="true">✓</span> Compatibilização BIM e visão construtiva de engenharia</li>
+              <li><span class="diag-icon-ok" aria-hidden="true">✓</span> Termo de sigilo (NDA) + 7 dias úteis de suporte pós-obra</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // FLUXO DE TRABALHO EM 4 ETAPAS (CONCRETO QUENTE / TRAVERTINO) -->
+    <section id="fluxo" class="section-travertine reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow-label">04 · Método de Trabalho</span>
+            <h2>Do arquivo preliminar à prancha executiva em 4 etapas.</h2>
+          </div>
+          <p>Processo enxuto e previsível para você não perder tempo explicando o óbvio.</p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="step-card">
+            <div>
+              <div class="step-top">
+                <span class="step-num">01</span>
+                <span class="step-sla">Mesmo dia</span>
+              </div>
+              <h3>Briefing &amp; Base Flexível</h3>
+              <p>Você envia o que já possui — croqui, PDF, SketchUp (.skp), DWG ou Revit (.rvt) — junto com o template de prancha do seu escritório.</p>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div>
+              <div class="step-top">
+                <span class="step-num">02</span>
+                <span class="step-sla">1 a 2 dias úteis</span>
+              </div>
+              <h3>Diagnóstico &amp; Escopo Fechado</h3>
+              <p>Analisamos as interferências iniciais e enviamos a relação exata de pranchas, entregáveis BIM, prazo de entrega e valor fechado.</p>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div>
+              <div class="step-top">
+                <span class="step-num">03</span>
+                <span class="step-sla">Checagens BIM</span>
+              </div>
+              <h3>Modelagem &amp; Compatibilização</h3>
+              <p>Desenvolvemos o modelo federado em Revit com pontos de controle parciais para validar soluções técnicas antes do detalhamento final.</p>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div>
+              <div class="step-top">
+                <span class="step-num">04</span>
+                <span class="step-sla">+7 dias suporte</span>
+              </div>
+              <h3>Entrega &amp; Pós-Entrega</h3>
+              <p>Entrega organizada em PDF plotável, DWG/RVT e link .IFC, com 2 rodadas de ajustes inclusas e 7 dias úteis de suporte técnico para dúvidas de obra.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 // COMPARADOR ANTES & DEPOIS (CROQUI VS. PRANCHA EXECUTIVA) -->
+    <section id="compatibilizacao" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow-label">05 · Rigor Executivo</span>
+            <h2>Do estudo preliminar à prancha pronta para execução.</h2>
+          </div>
+          <p>Clique e arraste diretamente sobre o desenho (ou use o controle abaixo) para comparar o croqui preliminar com a prancha executiva compatibilizada da Eurisko Projetos.</p>
+        </div>
+
+        <div class="comparator-box">
+          <div class="compare-stage" id="compareStage">
+            <!-- ANTES: Croqui Preliminar -->
+            <div class="compare-layer">
+              <span class="compare-badge before">ANTES · CROQUI PRELIMINAR</span>
+              <img
+                src="/images/compare-croqui.jpg"
+                width="1440"
+                height="810"
+                alt="Croqui preliminar desenhado à mão livre e colorido a marcador sem cotas executivas"
+                loading="lazy"
+              />
+            </div>
+
+            <!-- DEPOIS: Prancha Executiva Detalhada -->
+            <div class="compare-layer compare-after" id="compareAfterLayer">
+              <span class="compare-badge after">DEPOIS · PRANCHA EXECUTIVA TÉCNICA</span>
+              <img
+                src="/images/compare-prancha.jpg"
+                width="1440"
+                height="810"
+                alt="Prancha executiva técnica com eixos estruturais, cotas milimétricas e especificações"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="compare-divider" id="compareDivider">
+              <div class="compare-handle">◀ ARRASTE ▶</div>
+            </div>
+          </div>
+
+          <div class="compare-controls-bar">
+            <span>CROQUI PRELIMINAR</span>
+            <input type="range" min="5" max="95" value="50" class="compare-slider-input" id="compareRange" aria-label="Comparar croqui preliminar e prancha executiva detalhada" />
+            <span>PRANCHA EXECUTIVA TÉCNICA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 // RESPONSÁVEL TÉCNICO (DESTAQUE EDITORIAL HUMANO) -->
+    <section id="sobre" class="reveal" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow-label">06 · Responsável Técnico</span>
+            <h2>Quem lidera e coordena seus projetos.</h2>
+          </div>
+          <p>Atendimento direto com quem desenvolve, compatibiliza e responde tecnicamente pelas entregas.</p>
+        </div>
+
+        <div class="founder-showcase">
+          <div class="founder-photo-box">
+            <img
+              id="founderPhotoImg"
+              src="/images/responsavel-tecnico.jpg"
+              width="800"
+              height="800"
+              alt="Responsável Técnico da Eurisko Projetos"
+              loading="lazy"
+            />
+            <div class="founder-fallback" id="founderFallbackBox">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="64" height="64" fill="#F7F6F2" stroke="#232528" stroke-width="1.5"/>
+                <path d="M18 14h6v16l16-16h8L31 31l18 19h-8L24 32v18h-6V14z" fill="none" stroke="#232528" stroke-width="2"/>
+                <line x1="31" y1="31" x2="49" y2="50" stroke="#F2B705" stroke-width="3"/>
+              </svg>
+              <span>EURISKO PROJETOS<br/>COORDENAÇÃO TÉCNICA</span>
+            </div>
+          </div>
+
+          <div class="founder-content">
+            <blockquote class="founder-quote">
+              “Unimos sensibilidade arquitetônica e rigor técnico para que cada milímetro resolvido no modelo evite improvisos caros no canteiro.”
+            </blockquote>
+            <p>
+              A Eurisko Projetos nasceu para preencher a lacuna entre o desenho conceitual e a realidade da execução em obra. Com vivência prática em compatibilização multidisciplinar, modelagem BIM em Revit e detalhamento executivo de interiores e marcenaria, atendemos em Santo André, Grande ABC, São Paulo e de forma remota para todo o Brasil.
+            </p>
+            <p>
+              Nosso compromisso é entregar pranchas limpas, cotadas com precisão e prontas para que arquitetos ganhem escala sem sobrecarga operacional e proprietários construam com previsibilidade técnica e financeira.
+            </p>
+
+            <div class="founder-signature">
+              <div>
+                <strong>Coordenação de Engenharia &amp; BIM</strong>
+                <span>Eurisko Projetos · Santo André / SP e atendimento nacional</span>
+              </div>
+              <span class="crea-badge">ENGENHARIA CIVIL · CREA-SP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 // SIMULADOR DE ESCOPO TÉCNICO (CONCRETO QUENTE / TRAVERTINO) -->
+    <section id="escopo" class="section-travertine reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow-label">07 · Briefing Rápido</span>
+            <h2>Vamos tirar o seu projeto do papel?</h2>
+          </div>
+          <p>Selecione seu perfil e as disciplinas desejadas para gerar um resumo técnico pronto para envio.</p>
+        </div>
+
+        <div class="direct-consult-banner">
+          <div>
+            <strong>Prefere conversar direto antes de definir o escopo?</strong>
+            <span>Envie seus arquivos (Croqui, PDF, .SKP, .DWG ou .RVT) pelo WhatsApp para uma avaliação técnica inicial.</span>
+          </div>
+          <a
+            href="https://wa.me/5511993604426?text=Ol%C3%A1!%20Gostaria%20de%20um%20atendimento%20t%C3%A9cnico%20direto%20com%20a%20Eurisko%20Projetos."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Atendimento Técnico Direto →
+          </a>
+        </div>
+
+        <div class="simulator-grid">
+          <div class="sim-panel">
+            <!-- 01. Perfil -->
+            <div class="sim-group">
+              <label class="group-title">01 · Perfil do Contratante</label>
+              <div class="profile-options" role="group" aria-label="Perfil do contratante">
+                <button type="button" class="profile-btn active" data-profile="Escritório de Arquitetura / Construtora (B2B)" aria-pressed="true">
+                  Escritório / Construtora (B2B)
+                </button>
+                <button type="button" class="profile-btn" data-profile="Proprietário / Empresa Final (B2C)" aria-pressed="false">
+                  Proprietário / Empresa (B2C)
+                </button>
+              </div>
+            </div>
+
+            <!-- 02. Identificação e Contato -->
+            <div class="sim-group">
+              <label class="group-title">02 · Identificação e Contato</label>
+              <div class="sim-fields-grid">
+                <div class="sim-field">
+                  <label for="clientName">Nome ou Escritório</label>
+                  <input type="text" id="clientName" class="sim-input" placeholder="Ex.: Arq. Camila Souza" />
+                </div>
+                <div class="sim-field">
+                  <label for="clientContact">WhatsApp ou E-mail</label>
+                  <input type="text" id="clientContact" class="sim-input" placeholder="Ex.: (11) 99360-4426" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 03. Tipologia, Metragem e Descrição -->
+            <div class="sim-group">
+              <label class="group-title">03 · Características do Projeto</label>
+              <div class="sim-fields-grid">
+                <div class="sim-field">
+                  <label for="projectType">Tipologia</label>
+                  <select id="projectType" class="sim-select">
+                    <option value="Residencial (Casa / Sobrado)">Residencial (Casa / Sobrado)</option>
+                    <option value="Interiores & Marcenaria Técnica">Interiores &amp; Marcenaria Técnica</option>
+                    <option value="Comercial / Loja / Clínica">Comercial / Loja / Clínica</option>
+                    <option value="Corporativo / Escritório">Corporativo / Escritório</option>
+                    <option value="Galpão / Industrial">Galpão / Industrial</option>
+                  </select>
+                </div>
+                <div class="sim-field">
+                  <label for="projectArea">Metragem Estimada (m²)</label>
+                  <input type="text" id="projectArea" class="sim-input" placeholder="Ex.: 240 m²" />
+                </div>
+                <div class="sim-field full-span">
+                  <label for="projectNotes">Resumo ou Formato dos Arquivos Atuais</label>
+                  <textarea id="projectNotes" class="sim-textarea" placeholder="Ex.: Base em SketchUp + PDF; precisamos compatibilizar estrutura, elétrica e marcenaria antes da obra."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- 04. Disciplinas -->
+            <div class="sim-group" style="margin-bottom: 0;">
+              <label class="group-title">04 · Disciplinas e Entregáveis</label>
+              <div class="discipline-checks">
+                <label class="check-item">
+                  <input type="checkbox" value="Projeto de Arquitetura / Coautoria Técnica" />
+                  <span>Arquitetura / Coautoria</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" value="Compatibilização BIM (.RVT / .IFC) e Análise de Interferências" checked />
+                  <span>Compatibilização BIM</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" value="Projeto Estrutural Executivo e Detalhamento" checked />
+                  <span>Projeto Estrutural</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" value="Projetos Elétrico, Dados e Hidrossanitário" />
+                  <span>Elétrica &amp; Hidráulica</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" value="Engenharia de Marcenaria e Detalhamento de Interiores" />
+                  <span>Marcenaria Executiva</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" value="Legalização Prefeitura, Alvará e Habite-se" />
+                  <span>Aprovação Prefeitura</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" value="Projeto Bombeiros (PPCI / AVCB) ou Plano de Reforma NBR 16.280" />
+                  <span>Bombeiros / Reforma NBR 16.280</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel de Saída do Memorial -->
+          <div class="memorial-output" aria-live="polite">
+            <div class="memorial-header">
+              <span>RESUMO TÉCNICO DO ESCOPO</span>
+              <span style="color: var(--yellow-cota);">PRONTO PARA ENVIO</span>
+            </div>
+
+            <ul class="memorial-list" id="memorialList"></ul>
+
+            <div class="memorial-actions">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="whatsappScopeBtn">
+                Enviar via WhatsApp
+              </a>
+              <a href="mailto:contato@euriskoprojetos.com.br" class="btn btn-yellow" id="emailScopeBtn">
+                Enviar por E-mail
+              </a>
+              <button type="button" class="btn btn-dark-outline" id="copyScopeBtn">
+                Copiar Resumo Técnico
+              </button>
+            </div>
+
+            <p class="lgpd-note">
+              Seus dados não são armazenados neste site e são utilizados exclusivamente para retorno técnico da Eurisko Projetos (LGPD — Lei 13.709/2018).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 // DÚVIDAS FREQUENTES (FAQ TÉCNICO) -->
+    <section id="faq" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow-label">08 · Perguntas Frequentes</span>
+            <h2>Respostas diretas antes de iniciarmos o projeto.</h2>
+          </div>
+          <p>Esclarecimentos sobre formatos de arquivo, sigilo contratual, escopo de atuação e prazos.</p>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>Preciso enviar meus arquivos em Revit (.rvt)?</summary>
+            <p>Não. Recebemos sua base no formato que você já utiliza — croqui, PDF cotado, SketchUp (.skp) ou AutoCAD (.dwg). Desenvolvemos toda a engenharia e compatibilização internamente em BIM e devolvemos os arquivos em PDF plotável + DWG/RVT no padrão gráfico do seu escritório.</p>
+          </details>
+
+          <details class="faq-item" open>
+            <summary>Vocês entram em contato direto com o meu cliente no B2B?</summary>
+            <p>Nunca. Na frente B2B atuamos estritamente como braço técnico e coautor do seu escritório, com termo de confidencialidade (NDA) assinado. Toda a interface comercial e a autoria criativa permanecem 100% com você.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Vocês apenas assinam projetos prontos de terceiros?</summary>
+            <p>Não. Toda documentação técnica e responsabilidade profissional da Eurisko Projetos está vinculada exclusivamente aos projetos desenvolvidos, compatibilizados ou coordenados tecnicamente pela nossa equipe.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Já tenho o projeto legal de um arquiteto. Posso contratar só os executivos?</summary>
+            <p>Sim. Esse é um dos nossos principais escopos para proprietários e empresas (B2C): recebemos o estudo ou projeto aprovado do seu arquiteto e desenvolvemos os projetos executivos, complementares e a compatibilização BIM para você tocar a obra com segurança.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Vocês fazem imagens 3D e renderizações?</summary>
+            <p>Não comercializamos renderização avulsa como produto isolado. Quando o cliente contrata um escopo completo ou de coautoria, geramos vistas 3D e renders técnicos vinculados diretamente ao modelo BIM para validar volumetria, iluminação e marcenaria.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Como funcionam as revisões e o suporte durante a obra?</summary>
+            <p>Todas as propostas incluem duas rodadas completas de ajustes dentro do escopo acordado, além de 7 dias úteis de suporte técnico remoto pós-entrega para esclarecer dúvidas de marceneiros, empreiteiros ou instaladores.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <svg width="214" height="52" viewBox="0 0 220 56" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Negativo Eurisko Projetos">
+            <g stroke="#8A929A" stroke-width="0.75">
+              <line x1="137.2" y1="4" x2="137.2" y2="39" />
+              <line x1="130" y1="21.5" x2="161" y2="21.5" />
+              <line x1="133.5" y1="34.5" x2="159" y2="6" />
+              <path d="M154.5 6.5 L159.5 11.5 M159.5 6.5 L154.5 11.5" />
+              <path d="M131.5 32.5 L135.5 36.5 M135.5 32.5 L131.5 36.5" />
+              <path d="M137.2 14.5 A7 7 0 0 1 143 18" fill="none" />
+            </g>
+            <text x="110" y="33" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="33" letter-spacing="1.2" stroke="#FFFFFF" stroke-width="1.35" stroke-linejoin="miter" fill="none">EURISKO</text>
+            <text x="110" y="50" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="10.8" letter-spacing="6.2" fill="#FFFFFF">PROJETOS</text>
+          </svg>
+          <p>
+            Estúdio de engenharia executiva, coordenação BIM e viabilização construtiva. Rigor técnico para escritórios de arquitetura, construtoras, proprietários e empresas.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#atuacao">Frentes B2B e B2C</a></li>
+            <li><a href="#cases">Portfólio Técnico</a></li>
+            <li><a href="#fluxo">Fluxo de Trabalho</a></li>
+            <li><a href="#sobre">Responsável Técnico</a></li>
+            <li><a href="#escopo">Simulador de Escopo</a></li>
+            <li><a href="#faq">Dúvidas Frequentes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contato Técnico</h4>
+          <ul>
+            <li><a href="https://euriskoprojetos.com.br">euriskoprojetos.com.br</a></li>
+            <li><a href="https://wa.me/5511993604426" target="_blank" rel="noopener noreferrer">WhatsApp: (11) 99360-4426</a></li>
+            <li><a href="mailto:contato@euriskoprojetos.com.br">contato@euriskoprojetos.com.br</a></li>
+            <li>Santo André / Grande ABC &amp; São Paulo</li>
+            <li>Atendimento remoto em todo o Brasil</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 EURISKO PROJETOS — ENGENHARIA EXECUTIVA &amp; BIM</span>
+        <span>COORDENAÇÃO · COMPATIBILIZAÇÃO · COAUTORIA · LEGALIZAÇÃO</span>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    // -1. Seletor Universal Sol (Claro Padrão) / Lua (Escuro Opcional)
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeSlotLight = document.getElementById('themeSlotLight');
+    const themeSlotDark = document.getElementById('themeSlotDark');
+
+    function syncThemeUI(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeToggleBtn) {
+        themeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        themeToggleBtn.setAttribute(
+          'title',
+          isDark ? 'Modo escuro ativo — clique para modo claro' : 'Modo claro ativo — clique para modo escuro'
+        );
+      }
+      if (themeSlotLight && themeSlotDark) {
+        themeSlotLight.classList.toggle('is-active', !isDark);
+        themeSlotDark.classList.toggle('is-active', isDark);
+      }
+    }
+
+    syncThemeUI(document.documentElement.getAttribute('data-theme') || 'light');
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        syncThemeUI(next);
+        try {
+          localStorage.setItem('eurisko-theme', next);
+        } catch (e) {}
+      });
+    }
+
+    // 0. Fallback seguro da foto do responsável técnico
+    const founderPhotoImg = document.getElementById('founderPhotoImg');
+    const founderFallbackBox = document.getElementById('founderFallbackBox');
+    if (founderPhotoImg && founderFallbackBox) {
+      founderPhotoImg.addEventListener('error', () => {
+        founderPhotoImg.style.display = 'none';
+        founderFallbackBox.style.display = 'flex';
+      });
+    }
+
+    // 1. Mostruário de Entregáveis e Notas Práticas de Obra (Hero)
+    const viewBtns = document.querySelectorAll('.view-btn');
+    const sheets = {
+      bim: document.getElementById('sheet-bim'),
+      millwork: document.getElementById('sheet-millwork'),
+      plan: document.getElementById('sheet-plan')
+    };
+    const showcaseInputBadge = document.getElementById('showcaseInputBadge');
+    const showcaseOutputBadge = document.getElementById('showcaseOutputBadge');
+    const siteNoteText = document.getElementById('siteNoteText');
+    const siteNoteSummary = document.getElementById('siteNoteSummary');
+
+    viewBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        viewBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+
+        const target = btn.dataset.view;
+        Object.keys(sheets).forEach(key => {
+          sheets[key].style.display = key === target ? 'block' : 'none';
+        });
+
+        showcaseInputBadge.textContent = btn.dataset.input;
+        showcaseOutputBadge.textContent = btn.dataset.output;
+        siteNoteSummary.textContent = btn.dataset.summary;
+
+        const activeSheet = sheets[target];
+        const firstPin = activeSheet ? activeSheet.querySelector('.hotspot-pin') : null;
+        if (firstPin) {
+          document.querySelectorAll('.hotspot-pin').forEach(p => p.classList.remove('active'));
+          firstPin.classList.add('active');
+          siteNoteText.textContent = firstPin.dataset.note;
+        }
+      });
+    });
+
+    // 2. Pinos Clicáveis com Notas de Obra
+    const allPins = document.querySelectorAll('.hotspot-pin');
+    allPins.forEach(pin => {
+      pin.addEventListener('click', () => {
+        allPins.forEach(p => p.classList.remove('active'));
+        pin.classList.add('active');
+        siteNoteText.textContent = pin.dataset.note;
+      });
+    });
+
+    // 3. Ocultar / Exibir Pinos no Mostruário
+    const viewportStage = document.getElementById('viewportStage');
+    const togglePinsBtn = document.getElementById('togglePinsBtn');
+    togglePinsBtn.addEventListener('click', () => {
+      const hidden = viewportStage.classList.toggle('pins-hidden');
+      togglePinsBtn.textContent = hidden ? 'Exibir Notas' : 'Ocultar Notas';
+      togglePinsBtn.setAttribute('aria-pressed', hidden ? 'false' : 'true');
+    });
+
+    // 4. Abas B2B vs B2C + Atalhos de Pré-Seleção no Simulador
+    const segmentTabs = document.querySelectorAll('.segment-tab');
+    const panelB2B = document.getElementById('panel-b2b');
+    const panelB2C = document.getElementById('panel-b2c');
+    const b2bNote = document.getElementById('b2b-note');
+    const b2cNote = document.getElementById('b2c-note');
+
+    segmentTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        segmentTabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        const isB2B = tab.dataset.segment === 'b2b';
+        panelB2B.style.display = isB2B ? 'grid' : 'none';
+        panelB2C.style.display = isB2B ? 'none' : 'grid';
+        b2bNote.style.display = isB2B ? 'flex' : 'none';
+        b2cNote.style.display = isB2B ? 'none' : 'flex';
+      });
+    });
+
+    // 5. Comparador Antes e Depois (Mouse/Touch + Slider)
+    const compareStage = document.getElementById('compareStage');
+    const compareRange = document.getElementById('compareRange');
+    const compareAfter = document.getElementById('compareAfterLayer');
+    const compareDivider = document.getElementById('compareDivider');
+    let isDraggingCompare = false;
+
+    function setComparePosition(percent) {
+      const clamped = Math.max(5, Math.min(95, percent));
+      compareAfter.style.clipPath = `inset(0 0 0 ${clamped}%)`;
+      compareDivider.style.left = `${clamped}%`;
+      compareRange.value = Math.round(clamped);
+    }
+
+    function updateCompareFromClientX(clientX) {
+      const rect = compareStage.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      setComparePosition(pct);
+    }
+
+    compareStage.addEventListener('pointerdown', (e) => {
+      isDraggingCompare = true;
+      compareStage.setPointerCapture(e.pointerId);
+      updateCompareFromClientX(e.clientX);
+    });
+
+    compareStage.addEventListener('pointermove', (e) => {
+      if (!isDraggingCompare) return;
+      updateCompareFromClientX(e.clientX);
+    });
+
+    compareStage.addEventListener('pointerup', (e) => {
+      isDraggingCompare = false;
+      if (compareStage.hasPointerCapture(e.pointerId)) {
+        compareStage.releasePointerCapture(e.pointerId);
+      }
+    });
+
+    compareStage.addEventListener('pointercancel', () => {
+      isDraggingCompare = false;
+    });
+
+    compareRange.addEventListener('input', (e) => {
+      setComparePosition(Number(e.target.value));
+    });
+
+    // 6. Simulador de Escopo Técnico Completo (com sanitização XSS via escapeHtml)
+    const WHATSAPP_NUMBER = '5511993604426';
+    let selectedProfile = 'Escritório de Arquitetura / Construtora (B2B)';
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    const profileBtns = document.querySelectorAll('.profile-btn');
+    const checkboxes = document.querySelectorAll('.discipline-checks input[type="checkbox"]');
+    const clientNameInput = document.getElementById('clientName');
+    const clientContactInput = document.getElementById('clientContact');
+    const projectTypeSelect = document.getElementById('projectType');
+    const projectAreaInput = document.getElementById('projectArea');
+    const projectNotesInput = document.getElementById('projectNotes');
+
+    const memorialList = document.getElementById('memorialList');
+    const whatsappScopeBtn = document.getElementById('whatsappScopeBtn');
+    const emailScopeBtn = document.getElementById('emailScopeBtn');
+    const copyScopeBtn = document.getElementById('copyScopeBtn');
+
+    function updateMemorial() {
+      const nameVal = clientNameInput.value.trim();
+      const contactVal = clientContactInput.value.trim();
+      const typeVal = projectTypeSelect.value;
+      const areaVal = projectAreaInput.value.trim();
+      const notesVal = projectNotesInput.value.trim();
+
+      const selectedItems = Array.from(checkboxes)
+        .filter(cb => cb.checked)
+        .map(cb => cb.value);
+
+      let html = `<li><span class="bullet">Perfil</span> <span>${escapeHtml(selectedProfile)}</span></li>`;
+      if (nameVal || contactVal) {
+        const safeContact = [nameVal, contactVal].filter(Boolean).map(escapeHtml).join(' · ');
+        html += `<li><span class="bullet">Contato</span> <span>${safeContact}</span></li>`;
+      }
+      html += `<li><span class="bullet">Projeto</span> <span>${escapeHtml(typeVal)}${areaVal ? ' · ' + escapeHtml(areaVal) : ''}</span></li>`;
+
+      if (selectedItems.length === 0) {
+        html += `<li><span class="bullet">—</span> <span>Selecione ao menos uma disciplina ao lado.</span></li>`;
+      } else {
+        selectedItems.forEach((item, idx) => {
+          html += `<li><span class="bullet">0${idx + 1}</span> <span>${escapeHtml(item)}</span></li>`;
+        });
+      }
+
+      if (notesVal) {
+        html += `<li><span class="bullet">Notas</span> <span>${escapeHtml(notesVal)}</span></li>`;
+      }
+
+      memorialList.innerHTML = html;
+
+      const lines = [
+        '*SOLICITAÇÃO DE ESCOPO — EURISKO PROJETOS*',
+        `*Perfil:* ${selectedProfile}`,
+        nameVal ? `*Nome / Escritório:* ${nameVal}` : null,
+        contactVal ? `*Contato:* ${contactVal}` : null,
+        `*Tipologia:* ${typeVal}`,
+        areaVal ? `*Metragem estimada:* ${areaVal}` : null,
+        '',
+        '*Disciplinas Selecionadas:*',
+        ...(selectedItems.length ? selectedItems.map((item, i) => `${i + 1}. ${item}`) : ['- A definir em consultoria']),
+        notesVal ? `\n*Observações Técnicas:*\n${notesVal}` : null
+      ].filter(Boolean);
+
+      const textSummary = lines.join('\n');
+      const cleanSummary = textSummary.replace(/\*/g, '');
+
+      whatsappScopeBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(textSummary)}`;
+      emailScopeBtn.href = `mailto:contato@euriskoprojetos.com.br?subject=${encodeURIComponent('Solicitação de Escopo Técnico - Eurisko Projetos')}&body=${encodeURIComponent(cleanSummary)}`;
+
+      return cleanSummary;
+    }
+
+    const presetMap = {
+      arquitetura: 'Projeto de Arquitetura / Coautoria Técnica',
+      bim: 'Compatibilização BIM (.RVT / .IFC) e Análise de Interferências',
+      estrutural: 'Projeto Estrutural Executivo e Detalhamento',
+      instalacoes: 'Projetos Elétrico, Dados e Hidrossanitário',
+      marcenaria: 'Engenharia de Marcenaria e Detalhamento de Interiores',
+      prefeitura: 'Legalização Prefeitura, Alvará e Habite-se',
+      bombeiros: 'Projeto Bombeiros (PPCI / AVCB) ou Plano de Reforma NBR 16.280'
+    };
+
+    document.querySelectorAll('.card-action-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const targetProfile = link.dataset.presetProfile;
+        const targetItems = (link.dataset.presetItems || '').split(',').map(k => presetMap[k]);
+
+        profileBtns.forEach(btn => {
+          const match = btn.dataset.profile.includes(`(${targetProfile})`);
+          btn.classList.toggle('active', match);
+          btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+          if (match) selectedProfile = btn.dataset.profile;
+        });
+
+        checkboxes.forEach(cb => {
+          cb.checked = targetItems.includes(cb.value);
+        });
+
+        updateMemorial();
+      });
+    });
+
+    profileBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        profileBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        selectedProfile = btn.dataset.profile;
+        updateMemorial();
+      });
+    });
+
+    [clientNameInput, clientContactInput, projectAreaInput, projectNotesInput].forEach(el => {
+      el.addEventListener('input', updateMemorial);
+    });
+    projectTypeSelect.addEventListener('change', updateMemorial);
+    checkboxes.forEach(cb => cb.addEventListener('change', updateMemorial));
+
+    copyScopeBtn.addEventListener('click', () => {
+      const text = updateMemorial();
+      navigator.clipboard.writeText(text).then(() => {
+        const original = copyScopeBtn.textContent;
+        copyScopeBtn.textContent = '✓ Resumo Copiado!';
+        setTimeout(() => { copyScopeBtn.textContent = original; }, 2200);
+      });
+    });
+
+    updateMemorial();
+
+    // 7. Animação sutil de entrada no scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+  </script>
+</body>
+</html>

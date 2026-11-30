@@ -1,0 +1,47 @@
+---
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { 
+	title, 
+	description = "Engenharia Civil, Laudos Técnicos, Modelagem BIM/CAD e Design de Interiores com rigor técnico e precisão." 
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>{title}</title>
+
+		<!-- Fontes Técnicas: Space Grotesk (Títulos), Inter (Texto) e JetBrains Mono (Dados/Normas) -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+	</head>
+	<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	body {
+		font-family: 'Inter', sans-serif;
+	}
+	h1, h2, h3, h4, .font-display {
+		font-family: 'Space Grotesk', sans-serif;
+	}
+	.font-mono-tech {
+		font-family: 'JetBrains Mono', monospace;
+	}
+	/* Fundo sutil de prancha técnica / blueprint */
+	.bg-blueprint {
+		background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+		background-size: 24px 24px;
+	}
+</style>
